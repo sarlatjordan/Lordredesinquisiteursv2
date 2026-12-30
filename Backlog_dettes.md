@@ -4,20 +4,22 @@
 > Résolu au 2026-06-15 : TS-01, TS-02, SA-01, SA-02 (commit d9c6c21)
 > Résolu au 2026-06-15 : PERF-01, PAT-01 (commit 70f4f47)
 > Résolu au 2026-06-15 : PAT-02, PAT-03, QUAL-01, TS-03, TS-04, SA-03, SA-04, SA-05, SA-06, PERF-02, PERF-03, RLS-01, RLS-02 (commit caee7a4)
+> Ajouté et résolu au 2026-12-31 : SEC-01 (commit dfba1e6), SEC-02 (commit c471247)
 
 ## Résumé
 
-| Catégorie | Moyen | Faible | Total | Résolu |
-|---|:---:|:---:|:---:|:---:|
-| TypeScript (TS) | 2 | 2 | **4** | 4 |
-| Server Actions (SA) | 2 | 4 | **6** | 6 |
-| Sécurité RLS (RLS) | 0 | 2 | **2** | 2 |
-| Performance (PERF) | 1 | 3 | **4** | 4 |
-| Cohérence patterns (PAT) | 1 | 2 | **3** | 3 |
-| Code mort / qualité (QUAL) | 0 | 1 | **1** | 1 |
-| **Total** | **6** | **14** | **21** | **21** |
+| Catégorie | Élevé | Moyen | Faible | Total | Résolu |
+|---|:---:|:---:|:---:|:---:|:---:|
+| TypeScript (TS) | 0 | 2 | 2 | **4** | 4 |
+| Server Actions (SA) | 0 | 2 | 4 | **6** | 6 |
+| Sécurité RLS (RLS) | 0 | 0 | 2 | **2** | 2 |
+| Performance (PERF) | 0 | 1 | 3 | **4** | 4 |
+| Cohérence patterns (PAT) | 0 | 1 | 2 | **3** | 3 |
+| Code mort / qualité (QUAL) | 0 | 0 | 1 | **1** | 1 |
+| Sécurité & dépendances (SEC) | 2 | 0 | 0 | **2** | 2 |
+| **Total** | **2** | **6** | **14** | **23** | **23** |
 
-**Dette résiduelle : 0 item.**
+**Dette résiduelle de l'audit : 0 item.**
 
 ---
 
@@ -118,3 +120,15 @@ Encadré par `if (process.env.NODE_ENV === 'development')`.
 ### ~~[QUAL-01 · FAIBLE] `actions/hangar-sync.ts:443` — Message d'erreur trompeur~~ ✅ résolu — caee7a4
 ~~**Problème :** `'Aucun vaisseau trouvé. Log console pour debug structure.'` fait référence à des logs absents en production.~~
 Message corrigé : `'Aucun vaisseau trouvé dans la réponse RSI.'`
+
+---
+
+## Sécurité & dépendances
+
+### ~~[SEC-01 · ÉLEVÉ] `proxy.ts` — Scripts servis sans nonce sur Vercel~~ ✅ résolu — dfba1e6
+~~**Problème :** la CSP n'était posée que sur la réponse, alors que Next.js lit le nonce dans la requête. Tous les scripts étaient bloqués et les pages restaient vides en production.~~
+CSP transmise aussi dans les en-têtes de la requête.
+
+### ~~[SEC-02 · ÉLEVÉ] `package.json` — Dépendances de production vulnérables~~ ✅ résolu — c471247
+~~**Problème :** 126 alertes `pnpm audit --prod`, dont 7 critiques, surtout via `next` 16.2.6 et `shadcn`.~~
+`next` 16.5.3, `zod` 4.6.7, `dompurify` 3.5.2, `shadcn` déplacé en `devDependencies` : 0 alerte.
