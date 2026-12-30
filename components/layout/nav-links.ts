@@ -11,6 +11,7 @@ import {
   MessagesSquare,
   Bug,
   FileText,
+  ScrollText,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -55,6 +56,7 @@ export const NAV_GROUPS: NavGroup[] = [
     links: [
       { href: '/flotte',     label: 'Flotte',     icon: Rocket },
       { href: '/logistique', label: 'Logistique', icon: Package },
+      { href: '/blueprints', label: 'Blueprints', icon: ScrollText },
       { href: '/carte',      label: 'Carte',      icon: Map },
     ],
   },

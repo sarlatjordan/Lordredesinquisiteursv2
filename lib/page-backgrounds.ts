@@ -1,6 +1,7 @@
 export const PAGE_BACKGROUNDS: Record<string, string> = {
   '/dashboard':    '/bg/dashboard.svg',
   '/logistique':   '/bg/logistique.svg',
+  '/blueprints':   '/bg/logistique.svg',
   '/flotte':       '/bg/flotte.svg',
   '/operations':   '/bg/operations.svg',
   '/evenements':   '/bg/evenements.svg',
