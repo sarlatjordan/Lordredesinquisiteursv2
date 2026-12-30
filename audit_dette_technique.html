@@ -119,13 +119,13 @@ button.active-faible{background:var(--faible-bg);color:var(--faible-text);border
 
 <div class="header">
   <h1>Audit dette technique — INQFR</h1>
-  <p>2026-06-15 &nbsp;·&nbsp; 21 problèmes recensés &nbsp;·&nbsp; <strong>21 résolus</strong> &nbsp;·&nbsp; 0 restant &nbsp;·&nbsp; dette technique soldée</p>
+  <p>2026-12-31 &nbsp;·&nbsp; 23 problèmes recensés &nbsp;·&nbsp; <strong>23 résolus</strong> &nbsp;·&nbsp; 0 restant &nbsp;·&nbsp; dette technique soldée</p>
 </div>
 
 <div class="metrics">
   <div class="metric">
     <div class="metric-label">Total</div>
-    <div class="metric-val val-total">21</div>
+    <div class="metric-val val-total">23</div>
     <div class="metric-sub">problèmes</div>
   </div>
   <div class="metric">
@@ -140,8 +140,8 @@ button.active-faible{background:var(--faible-bg);color:var(--faible-text);border
   </div>
   <div class="metric">
     <div class="metric-label">Résolus</div>
-    <div class="metric-val val-ok">21</div>
-    <div class="metric-sub">d9c6c21 · 70f4f47 · caee7a4</div>
+    <div class="metric-val val-ok">23</div>
+    <div class="metric-sub">d9c6c21 · 70f4f47 · caee7a4 · dfba1e6 · c471247</div>
   </div>
 </div>
 
@@ -165,6 +165,7 @@ button.active-faible{background:var(--faible-bg);color:var(--faible-text);border
     <button data-cat="Performance">Performance</button>
     <button data-cat="Patterns">Patterns</button>
     <button data-cat="Qualité">Qualité</button>
+    <button data-cat="Sécurité">Sécurité</button>
   </div>
   <div class="filter-sep"></div>
   <div class="filter-group" id="impact-filters">
@@ -186,7 +187,8 @@ const CAT_COLORS = {
   'RLS': '#c0392b',
   'Performance': '#0e7a66',
   'Patterns': '#1d6fb5',
-  'Qualité': '#6b6965'
+  'Qualité': '#6b6965',
+  'Sécurité': '#be185d'
 };
 
 const ISSUES = [
@@ -271,6 +273,15 @@ const ISSUES = [
    title:'Message d\'erreur trompeur',
    problem:'`\'Aucun vaisseau trouvé. Log console pour debug structure.\'` fait référence à des logs console absents en production (guardés par NODE_ENV).',
    fix:'`\'Aucun vaisseau trouvé dans la réponse RSI.\'` (caee7a4)'},
+
+  {id:'SEC-01', cat:'Sécurité', file:'proxy.ts', impact:'élevé', resolved:true,
+   title:'Scripts servis sans nonce sur Vercel',
+   problem:'La CSP n\'était posée que sur la réponse, alors que Next.js lit le nonce dans la requête. Tous les scripts étaient bloqués et les pages restaient vides en production.',
+   fix:'CSP transmise aussi dans les en-têtes de la requête. (dfba1e6)'},
+  {id:'SEC-02', cat:'Sécurité', file:'package.json', impact:'élevé', resolved:true,
+   title:'Dépendances de production vulnérables',
+   problem:'126 alertes `pnpm audit --prod`, dont 7 critiques, surtout via `next` 16.2.6 et `shadcn`.',
+   fix:'next 16.5.3, zod 4.6.7, dompurify 3.5.2, shadcn déplacé en devDependencies : 0 alerte. (c471247)'},
 ];
 
 let currentCat = 'all';
@@ -347,7 +358,7 @@ document.getElementById('impact-filters').addEventListener('click', e => {
   }
 });
 
-const cats = ['TypeScript','Server Actions','RLS','Performance','Patterns','Qualité'];
+const cats = ['TypeScript','Server Actions','RLS','Performance','Patterns','Qualité','Sécurité'];
 const moyenCounts = cats.map(c => ISSUES.filter(i => i.cat === c && i.impact === 'moyen' && !i.resolved).length);
 const faibleCounts = cats.map(c => ISSUES.filter(i => i.cat === c && i.impact === 'faible' && !i.resolved).length);
 const labels = cats.map(c => c === 'Server Actions' ? 'Server Actions' : c);
