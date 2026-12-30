@@ -81,6 +81,9 @@ export async function proxy(request: NextRequest) {
   const requestHeaders = new Headers(request.headers)
   requestHeaders.set('x-nonce', nonce)
   requestHeaders.set('x-pathname', request.nextUrl.pathname)
+  // Next.js lit le nonce de ses propres scripts dans la CSP de la requête, pas de la réponse
+  const csp = buildCSP(nonce)
+  requestHeaders.set('Content-Security-Policy', csp)
 
   let supabaseResponse = NextResponse.next({ request: { headers: requestHeaders } })
 
@@ -117,8 +120,6 @@ export async function proxy(request: NextRequest) {
   const publicRoutes = ['/', '/recrutement', '/calendrier', '/galerie', '/stats']
   const isPublicRoute = publicRoutes.includes(pathname)
   const isApiRoute = pathname.startsWith('/api/')
-
-  const csp = buildCSP(nonce)
 
   if (isCallbackPage || hasAuthTokens) {
     supabaseResponse.headers.set('Content-Security-Policy', csp)
