@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { fetchAllRows } from '@/lib/blueprints'
 import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
@@ -14,6 +15,7 @@ export async function GET() {
     { data: registrations },
     { data: attendances },
     { data: points },
+    { rows: blueprints },
   ] = await Promise.all([
     supabase
       .from('profiles')
@@ -37,6 +39,14 @@ export async function GET() {
       .select('points, reason, reason_detail, created_at')
       .eq('profile_id', user.id)
       .order('created_at', { ascending: false }),
+    fetchAllRows((from, to) =>
+      supabase
+        .from('member_blueprints')
+        .select('name, created_at', { count: 'exact' })
+        .eq('profile_id', user.id)
+        .order('name')
+        .range(from, to)
+    ),
   ])
 
   const identities = (user.identities ?? []).map((i) => ({
@@ -60,6 +70,7 @@ export async function GET() {
     operation_registrations: registrations ?? [],
     event_attendances: attendances ?? [],
     points_history: points ?? [],
+    blueprints,
   }
 
   const json = JSON.stringify(payload, null, 2)

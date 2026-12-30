@@ -36,6 +36,20 @@ export interface Database {
         }
         Relationships: TableRelationship[]
       }
+      member_blueprints: {
+        Row: {
+          profile_id: string
+          name:       string
+          created_at: string
+        }
+        Insert: {
+          profile_id:  string
+          name:        string
+          created_at?: string
+        }
+        Update: Record<string, never>
+        Relationships: TableRelationship[]
+      }
       bug_reports: {
         Row: {
           id:          string

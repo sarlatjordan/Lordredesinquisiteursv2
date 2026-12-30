@@ -133,3 +133,12 @@ FROM public.inventory_transactions it
 JOIN public.inventory_items ii ON ii.id = it.item_id
 WHERE it.requested_by = (SELECT id FROM target)
 ORDER BY it.created_at DESC;
+
+-- ── 10. Blueprints ────────────────────────────────────────────────────────────
+SELECT
+  '10_blueprints' AS section,
+  name,
+  created_at
+FROM public.member_blueprints
+WHERE profile_id = (SELECT id FROM target)
+ORDER BY name;
