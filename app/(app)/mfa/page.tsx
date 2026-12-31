@@ -7,6 +7,7 @@ import { Shield, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { createClient } from '@/lib/supabase/client'
+import { safeRedirect } from '@/lib/utils'
 import { trustCurrentDevice, type DeviceTrustDuration } from '@/actions/mfa-device'
 
 const DURATION_OPTIONS: { value: DeviceTrustDuration; label: string }[] = [
@@ -18,6 +19,12 @@ const DURATION_OPTIONS: { value: DeviceTrustDuration; label: string }[] = [
 ]
 
 export const dynamic = 'force-dynamic'
+
+// Rechargement complet : le layout a été rendu sans profil avant la validation du code
+function leaveMFA() {
+  const target = safeRedirect(new URLSearchParams(window.location.search).get('redirectTo'))
+  window.location.assign(`${window.location.origin}${target}`)
+}
 
 export default function MFAPage() {
   const router = useRouter()
@@ -81,15 +88,13 @@ export default function MFAPage() {
 
   function handleTrust(duration: DeviceTrustDuration) {
     startTrust(async () => {
-      await trustCurrentDevice(duration)
-      router.push('/dashboard')
-      router.refresh()
+      const result = await trustCurrentDevice(duration)
+      if (!result.success) {
+        setError(`Appareil non mémorisé : ${result.error}`)
+        return
+      }
+      leaveMFA()
     })
-  }
-
-  function handleSkip() {
-    router.push('/dashboard')
-    router.refresh()
   }
 
   async function handleLogout() {
@@ -190,6 +195,13 @@ export default function MFAPage() {
             </div>
 
             <div className="rounded-lg border border-border bg-card p-6 space-y-3">
+              {error && (
+                <div className="flex items-center gap-2 text-sm text-destructive bg-destructive/10 border border-destructive/30 rounded-md p-3">
+                  <AlertCircle className="h-4 w-4 shrink-0" />
+                  {error}
+                </div>
+              )}
+
               {DURATION_OPTIONS.map(opt => (
                 <Button
                   key={opt.value}
@@ -207,7 +219,7 @@ export default function MFAPage() {
 
               <button
                 type="button"
-                onClick={handleSkip}
+                onClick={leaveMFA}
                 disabled={isPendingTrust}
                 className="w-full text-xs text-muted-foreground hover:text-foreground transition-colors text-center pt-2"
               >

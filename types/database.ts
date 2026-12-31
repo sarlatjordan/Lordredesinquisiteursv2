@@ -1207,6 +1207,7 @@ export interface Database {
           id: string
           profile_id: string
           device_id: string
+          token_hash: string
           label: string | null
           expires_at: string
           created_at: string
@@ -1215,6 +1216,7 @@ export interface Database {
           id?: string
           profile_id: string
           device_id: string
+          token_hash: string
           label?: string | null
           expires_at: string
           created_at?: string
@@ -1223,8 +1225,27 @@ export interface Database {
           id?: string
           profile_id?: string
           device_id?: string
+          token_hash?: string
           label?: string | null
           expires_at?: string
+          created_at?: string
+        }
+        Relationships: TableRelationship[]
+      }
+      mfa_trusted_sessions: {
+        Row: {
+          session_id: string
+          device_id: string
+          created_at: string
+        }
+        Insert: {
+          session_id: string
+          device_id: string
+          created_at?: string
+        }
+        Update: {
+          session_id?: string
+          device_id?: string
           created_at?: string
         }
         Relationships: TableRelationship[]
@@ -1391,6 +1412,14 @@ export interface Database {
     }
     Views: EmptySchema
     Functions: {
+      mfa_satisfied: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      trust_current_session: {
+        Args: { p_token: string }
+        Returns: boolean
+      }
       get_chat_unread_count: {
         Args: Record<PropertyKey, never>
         Returns: number

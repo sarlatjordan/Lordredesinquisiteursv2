@@ -119,19 +119,19 @@ button.active-faible{background:var(--faible-bg);color:var(--faible-text);border
 
 <div class="header">
   <h1>Audit dette technique — INQFR</h1>
-  <p>2026-12-31 &nbsp;·&nbsp; 23 problèmes recensés &nbsp;·&nbsp; <strong>23 résolus</strong> &nbsp;·&nbsp; 0 restant &nbsp;·&nbsp; dette technique soldée</p>
+  <p>2026-12-31 &nbsp;·&nbsp; 25 problèmes recensés &nbsp;·&nbsp; <strong>25 résolus</strong> &nbsp;·&nbsp; 0 restant &nbsp;·&nbsp; dette technique soldée</p>
 </div>
 
 <div class="metrics">
   <div class="metric">
     <div class="metric-label">Total</div>
-    <div class="metric-val val-total">23</div>
+    <div class="metric-val val-total">25</div>
     <div class="metric-sub">problèmes</div>
   </div>
   <div class="metric">
     <div class="metric-label">Impact moyen</div>
     <div class="metric-val val-moyen">0</div>
-    <div class="metric-sub">restants (6 initiaux)</div>
+    <div class="metric-sub">restants (7 initiaux)</div>
   </div>
   <div class="metric">
     <div class="metric-label">Impact faible</div>
@@ -140,8 +140,8 @@ button.active-faible{background:var(--faible-bg);color:var(--faible-text);border
   </div>
   <div class="metric">
     <div class="metric-label">Résolus</div>
-    <div class="metric-val val-ok">23</div>
-    <div class="metric-sub">d9c6c21 · 70f4f47 · caee7a4 · dfba1e6 · c471247</div>
+    <div class="metric-val val-ok">25</div>
+    <div class="metric-sub">d9c6c21 · 70f4f47 · caee7a4 · dfba1e6 · c471247 · migration 059</div>
   </div>
 </div>
 
@@ -282,6 +282,14 @@ const ISSUES = [
    title:'Dépendances de production vulnérables',
    problem:'126 alertes `pnpm audit --prod`, dont 7 critiques, surtout via `next` 16.2.6 et `shadcn`.',
    fix:'next 16.5.3, zod 4.6.7, dompurify 3.5.2, shadcn déplacé en devDependencies : 0 alerte. (c471247)'},
+  {id:'SEC-03', cat:'Sécurité', file:'proxy.ts', impact:'moyen', resolved:true,
+   title:'MFA exigé par le site mais pas par la base',
+   problem:'Les RLS ne contrôlaient pas le niveau de la session, et « Mémoriser cet appareil » était ignoré par le layout.',
+   fix:'Policy restrictive `mfa_required` sur toutes les tables ; appareils mémorisés reconnus par la base. (migration 059)'},
+  {id:'SEC-04', cat:'Sécurité', file:'026_atomic_inventory_rpc.sql', impact:'élevé', resolved:true,
+   title:'Fonctions d\'inventaire sans contrôle de rang',
+   problem:'Ces fonctions `SECURITY DEFINER` contournent les RLS et ne vérifiaient pas le rang de l\'appelant.',
+   fix:'Rang Gardien contrôlé dans les fonctions, exécution retirée aux visiteurs non connectés. (migration 059)'},
 ];
 
 let currentCat = 'all';

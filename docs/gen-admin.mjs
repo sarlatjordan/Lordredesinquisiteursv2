@@ -82,7 +82,6 @@ const varsTable = new Table({
       ['NEXT_PUBLIC_SUPABASE_ANON_KEY', 'Clé publique (navigateur)'],
       ['SUPABASE_SERVICE_ROLE_KEY', 'Clé service — server-only, ne jamais exposer'],
       ['ICS_HMAC_SECRET', 'Secret tokens calendrier ICS'],
-      ['MFA_DEVICE_SECRET', 'Secret cookies trusted device MFA'],
       ['DISCORD_BOT_TOKEN', 'Token bot Discord (sync événements)'],
       ['DISCORD_GUILD_ID', 'ID du serveur Discord'],
       ['DISCORD_WEBHOOK_SECRET', 'Secret webhook Make.com → site'],

@@ -19,6 +19,8 @@ interface AccessGateProps {
 
 export function AccessGate({ privilege, rules, children }: AccessGateProps) {
   const pathname = usePathname()
+  // Avant validation du code, la RLS masque le profil : le privilège vaut 0
+  if (pathname === '/mfa') return <>{children}</>
   if (privilege < getMinPrivilege(rules, pathname)) return <RedactedContent />
   return <>{children}</>
 }

@@ -32,6 +32,7 @@ export type OpChatMessage = Database['public']['Tables']['op_chat_messages']['Ro
 export type Comment = Database['public']['Tables']['comments']['Row']
 export type BacklogItem = Database['public']['Tables']['backlog_items']['Row']
 
+export type MfaTrustedSession = Database['public']['Tables']['mfa_trusted_sessions']['Row']
 export type MemberBlueprint = Database['public']['Tables']['member_blueprints']['Row']
 export type BlueprintOwner = Pick<Profile, 'id' | 'username' | 'display_name' | 'avatar_url'>
 export type BlueprintWithOwners = Pick<MemberBlueprint, 'name'> & { owners: BlueprintOwner[] }
