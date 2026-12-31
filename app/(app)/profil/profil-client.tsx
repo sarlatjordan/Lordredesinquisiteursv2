@@ -654,7 +654,11 @@ function SectionMFA() {
       factorId,
     });
     if (unenrollErr) {
-      setError(unenrollErr.message);
+      setError(
+        unenrollErr.code === "insufficient_aal"
+          ? "Appareil mémorisé : saisis d'abord ton code sur la page /mfa, puis réessaie."
+          : unenrollErr.message,
+      );
       setIsPending(false);
       return;
     }
@@ -1260,7 +1264,11 @@ function SectionSecurite({ email }: { email: string }) {
       });
       if (updateErr) {
         setStatus("error");
-        setError(updateErr.message);
+        setError(
+          updateErr.code === "insufficient_aal"
+            ? "Appareil mémorisé : saisis d'abord ton code sur la page /mfa, puis réessaie."
+            : updateErr.message,
+        );
       } else {
         setStatus("success");
         reset();

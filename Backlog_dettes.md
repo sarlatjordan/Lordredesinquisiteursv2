@@ -4,7 +4,7 @@
 > Résolu au 2026-06-15 : TS-01, TS-02, SA-01, SA-02 (commit d9c6c21)
 > Résolu au 2026-06-15 : PERF-01, PAT-01 (commit 70f4f47)
 > Résolu au 2026-06-15 : PAT-02, PAT-03, QUAL-01, TS-03, TS-04, SA-03, SA-04, SA-05, SA-06, PERF-02, PERF-03, RLS-01, RLS-02 (commit caee7a4)
-> Ajouté et résolu au 2026-12-31 : SEC-01 (commit dfba1e6), SEC-02 (commit c471247)
+> Ajouté et résolu au 2026-12-31 : SEC-01 (commit dfba1e6), SEC-02 (commit c471247), SEC-03, SEC-04 (migration 059)
 
 ## Résumé
 
@@ -16,8 +16,8 @@
 | Performance (PERF) | 0 | 1 | 3 | **4** | 4 |
 | Cohérence patterns (PAT) | 0 | 1 | 2 | **3** | 3 |
 | Code mort / qualité (QUAL) | 0 | 0 | 1 | **1** | 1 |
-| Sécurité & dépendances (SEC) | 2 | 0 | 0 | **2** | 2 |
-| **Total** | **2** | **6** | **14** | **23** | **23** |
+| Sécurité & dépendances (SEC) | 3 | 1 | 0 | **4** | 4 |
+| **Total** | **3** | **7** | **14** | **25** | **25** |
 
 **Dette résiduelle de l'audit : 0 item.**
 
@@ -132,3 +132,11 @@ CSP transmise aussi dans les en-têtes de la requête.
 ### ~~[SEC-02 · ÉLEVÉ] `package.json` — Dépendances de production vulnérables~~ ✅ résolu — c471247
 ~~**Problème :** 126 alertes `pnpm audit --prod`, dont 7 critiques, surtout via `next` 16.2.6 et `shadcn`.~~
 `next` 16.5.3, `zod` 4.6.7, `dompurify` 3.5.2, `shadcn` déplacé en `devDependencies` : 0 alerte.
+
+### ~~[SEC-03 · MOYEN] `proxy.ts` — MFA exigé par le site mais pas par la base~~ ✅ résolu — migration 059
+~~**Problème :** les RLS ne contrôlaient pas le niveau de la session, et « Mémoriser cet appareil » était ignoré par le layout.~~
+Policy restrictive `mfa_required` sur toutes les tables via `mfa_satisfied()` ; appareils mémorisés reconnus par la base (`trust_current_session()`).
+
+### ~~[SEC-04 · ÉLEVÉ] `026_atomic_inventory_rpc.sql` — Fonctions d'inventaire sans contrôle de rang~~ ✅ résolu — migration 059
+~~**Problème :** ces fonctions `SECURITY DEFINER` contournent les RLS et ne vérifiaient pas le rang de l'appelant.~~
+Rang Gardien contrôlé dans les fonctions, exécution retirée aux visiteurs non connectés.

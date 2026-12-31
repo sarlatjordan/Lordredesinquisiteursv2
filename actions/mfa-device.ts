@@ -1,7 +1,7 @@
 'use server'
 
+import { createHash, randomBytes, randomUUID } from 'crypto'
 import { cookies } from 'next/headers'
-import { generateDeviceTrustToken } from '@/lib/trusted-device-token'
 import { getAuthWithPrivilege } from '@/lib/auth-helpers'
 import type { ActionResult } from '@/types'
 
@@ -21,17 +21,12 @@ export async function trustCurrentDevice(duration: DeviceTrustDuration): Promise
 
   const expiresAt = new Date(Date.now() + DURATIONS_MS[duration])
 
-  let token: string
-  let deviceId: string
-  try {
-    ;({ token, deviceId } = generateDeviceTrustToken(user.id, expiresAt))
-  } catch {
-    return { success: false, error: 'Configuration serveur manquante (MFA_DEVICE_SECRET)' }
-  }
+  const token = randomBytes(32).toString('base64url')
 
   const { error } = await supabase.from('trusted_devices').insert({
     profile_id: user.id,
-    device_id: deviceId,
+    device_id: randomUUID(),
+    token_hash: createHash('sha256').update(token).digest('hex'),
     expires_at: expiresAt.toISOString(),
   })
   if (error) return { success: false, error: error.message }

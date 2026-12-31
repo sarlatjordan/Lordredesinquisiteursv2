@@ -31,6 +31,7 @@ QG numérique privé de L'Ordre des Inquisiteurs (organisation Star Citizen), ac
 - `pnpm tsc --noEmit` puis `pnpm build` doivent passer sans erreur avant de déclarer un item terminé — ce sont les deux étapes de `.github/workflows/ci.yml`.
 - `cookies()` et `params` sont asynchrones (Next.js 16) — toujours `await`.
 - Nouvelle table/fonction SQL → migration numérotée dans `supabase/migrations/` (vérifier le numéro le plus haut existant dans le dossier, ne jamais le deviner) ; appliquer avec `pnpm supabase db push` (confirmation requise, cf Policy).
+- Nouvelle table → policy `mfa_required` RESTRICTIVE (modèle : migration 059) ; nouvelle fonction `SECURITY DEFINER` → contrôler `mfa_satisfied()` ou `get_my_privilege()` dans le corps.
 - Nouvelle table → types dans `types/database.ts` ET `types/index.ts`.
 
 ## Conventions that differ from defaults

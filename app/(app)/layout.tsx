@@ -28,7 +28,8 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   if (user && !isMFAPage) {
     const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
     if (aal?.nextLevel === 'aal2' && aal?.currentLevel !== 'aal2') {
-      redirect('/mfa')
+      const { data: satisfied } = await supabase.rpc('mfa_satisfied')
+      if (!satisfied) redirect('/mfa')
     }
   }
 
